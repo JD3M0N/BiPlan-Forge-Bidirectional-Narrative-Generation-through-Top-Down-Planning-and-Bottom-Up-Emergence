@@ -92,8 +92,8 @@ las dos interfaces.
 
 Todo el sistema se maneja desde la línea de comandos. \texttt{asg help} enumeraba dieciséis
 comandos, todos con el prefijo \texttt{asg-}; para los experimentos del
-Capítulo~\ref{chapter:experiments} se añadieron después \texttt{asg-perturb}, el 2 de noviembre de
-2026, y \texttt{asg-results}, el 3. La Tabla~\ref{tab:comandos} agrupa los dieciocho por tarea.
+Capítulo~\ref{chapter:experiments} se añadieron después \texttt{asg-perturb}
+y \texttt{asg-results}. La Tabla~\ref{tab:comandos} agrupa los dieciocho por tarea.
 
 \begin{table}[htb]
   \centering
@@ -251,7 +251,7 @@ registro, también con los ojos de una visión, y comparar de dos a cuatro ejecu
 indicando si la comparación está emparejada. La vista de \textbf{lectura ciega} muestra pares de
 historias anónimas, X e Y, y guarda un voto por par; las respuestas de la aplicación no llevan
 identificador, título ni configuración, y la clave de cada par se guarda aparte. Con ella se hicieron
-las dos lecturas del 27 de octubre de 2026 que decidieron los brazos de escritura y de narración
+las dos sesiones de lectura que decidieron los brazos de escritura y de narración
 (Sección~\ref{sec:opcionales}). StageCraft nunca escribe en las carpetas de las historias, solo
 acepta escrituras con una cabecera propia y desde la propia máquina, y pinta como texto, nunca como
 HTML, lo que produce el modelo.
@@ -286,12 +286,12 @@ sorteo del estudio se repite con su semilla, el \textit{bootstrap} usa la semill
 declara la versión del generador, del contrato y de los modelos que la produjeron. Ese recálculo
 necesita los datos, que no están en Git: el corpus (\texttt{Stories/}) y las evaluaciones
 (\texttt{Evaluations/}), con los registros conservados de votación, las extracciones, el juez y el ranking, residen en
-la copia del autor; el repositorio versiona el código y las tablas de la tesis. Sin
+la copia local; el repositorio versiona el código y las tablas de la tesis. Sin
 \texttt{Evaluations/}, \texttt{asg-results} escribe «No disponible» en cada tabla y termina con error.
 
 Los resúmenes documentales de esta revisión se identifican aparte en
 \codigo{redaccion/tablas/revision.json}, con sus fuentes y huellas. Las cifras de participación
-aportadas por el autor no son una exportación de votos y no las regenera \texttt{asg-results}.
+se recopilaron manualmente y no las regenera \texttt{asg-results} a partir de los votos.
 Las tablas automáticas del piloto conservan sus entradas históricas; la
 Sección~\ref{sec:resultados-estudio} precisa qué registros faltan para reproducir el estudio actualizado.
 

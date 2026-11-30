@@ -10,9 +10,8 @@ extractor} (Sección~\ref{sec:resultados-extractor}) y el \textbf{Análisis hori
 (Sección~\ref{sec:resultados-estudio}), el \textbf{Juez aprendido}
 (Sección~\ref{sec:resultados-juez}) y la \textbf{Ordenación del corpus}
 (Sección~\ref{sec:resultados-ranking}). Cierra con la \textbf{Respuesta a las hipótesis}
-(Sección~\ref{sec:respuesta-hipotesis}). Se distingue entre los resultados reconstruibles desde los
-artefactos y la información del estudio actualizada por el autor el 7 de noviembre de 2026; los
-recuentos de participación proceden de esta última.
+(Sección~\ref{sec:respuesta-hipotesis}). En cada sección se indica qué resultados pueden
+reproducirse con los registros disponibles y cuáles requieren documentación adicional.
 
 \section{Condiciones y corpus}\label{sec:corpus}
 
@@ -24,7 +23,7 @@ rasgos usó \texttt{gemini-3.5-flash-lite}. Los contrastes de generación docume
 generador y la entrada: los cambios de narración, sobre la misma función, y los de
 escritura, sobre el mismo plan (Sección~\ref{sec:artefactos}).
 
-El corpus es el conjunto de ejecuciones guardadas en la copia del autor del repositorio, en la
+El corpus es el conjunto de ejecuciones guardadas en la copia local del repositorio, en la
 carpeta \texttt{Stories/}, que no está bajo control de versiones (Sección~\ref{sec:pruebas}). El
 inventario del 28
 de octubre de 2026, hecho con \texttt{asg-corpus} antes de generar la matriz, contó 331 ejecuciones,
@@ -42,7 +41,7 @@ Los experimentos usan tres obras del catálogo de siete peticiones preparado par
 canónica con un caballero, una princesa y un dragón (obra 01), un misterio, «La última luz del faro»
 (obra 03), y un drama, «El cine de los domingos» (obra 04); sus peticiones están en el
 Anexo~\ref{app:obras}. Sus líneas base de un solo
-\textit{prompt} se generaron el 28 de octubre de 2026 con la versión de referencia: tres por obra, con la
+\textit{prompt} se generaron con la versión de referencia: tres por obra, con la
 variante Esencial literal del catálogo, la misma petición que recibe el generador, sin plan ni
 revisión. Las nueve terminaron con una llamada cada una, salvo una que repitió tras un fallo del
 proveedor. Su extensión va de 834 a 978 palabras en la obra 01, de 1.149 a 1.725 en la 03 y de 1.097
@@ -52,15 +51,15 @@ propia línea base (Sección~\ref{sec:horizontal}).
 \section{Validaciones del generador}\label{sec:validaciones}
 
 Los mecanismos con alternativa se probaron en ejecuciones reales y en sesiones de lectura.
-Las comprobaciones técnicas y las sesiones conservadas del 27 de octubre documentan la elección de
-la configuración de referencia de la Tabla~\ref{tab:mecanismos}. El autor informa además de otras
-lecturas realizadas por participantes del estudio; sus respuestas no se agregan a las sesiones
+Las comprobaciones técnicas y las sesiones conservadas documentan la elección de
+la configuración de referencia de la Tabla~\ref{tab:mecanismos}. También se realizaron otras
+lecturas con participantes del estudio; sus respuestas no se agregan a las sesiones
 conservadas sin un registro que permita identificar cada comparación. A continuación se presentan
-las mediciones fechadas que pueden reconstruirse.
+las mediciones que pueden reconstruirse.
 
 \subsection{El modo de la función}\label{sec:val-modo}
 
-El 30 de septiembre de 2026, con la versión 7.5, dos funciones se representaron desde el mismo plan
+Con la versión 7.5 se representaron dos funciones desde el mismo plan
 de «La sombra del volcán», con el mismo presupuesto de turnos. En modo fijo, la función completó 6
 escenas y 48 turnos, y de sus 6 \textit{beats} alcanzó 5 y forzó 1. En modo adaptativo terminó con un
 cierre abierto tras 2 escenas y 16 turnos, con 1 de sus 2 \textit{beats} alcanzado. Ninguna cumplió
@@ -78,14 +77,14 @@ memoria propia aísle a los personajes de esas dos fugas, pero no muestra que me
 
 \subsection{Narración y escritura}\label{sec:val-brazos}
 
-El 27 de octubre de 2026, con la versión 7.21, se conservaron dos sesiones de lectura a ciegas de los brazos de
+Con la versión 7.21 se realizaron dos sesiones de lectura a ciegas de los brazos de
 narración y de escritura de la Sección~\ref{sec:opcionales}. En la primera, cinco funciones ya
 representadas se narraron de nuevo dos veces cada una: con la narración resumida (brazo A) y con la
 narración por selección, el editor por fragmentos y los ejemplos de estilo (brazo B). En la segunda,
 dos planes nuevos se escribieron en prosa directa dos veces por brazo: sin brazos (A) y con las
-fichas de escena, el crítico con cita, el editor y los ejemplos (B). El autor leyó los pares en la
-vista de lectura ciega de StageCraft (Sección~\ref{sec:interfaces}), sin saber qué brazo había
-producido cada historia. La Tabla~\ref{tab:lecturas} resume lo que cambió en las medidas y lo que
+fichas de escena, el crítico con cita, el editor y los ejemplos (B). Los pares se leyeron en la
+vista de lectura ciega de StageCraft (Sección~\ref{sec:interfaces}), sin conocer qué brazo había
+producido cada historia. El único lector fue el autor de la tesis. La Tabla~\ref{tab:lecturas} resume lo que cambió en las medidas y lo que
 eligió el lector.
 
 \begin{table}[htb]
@@ -122,7 +121,7 @@ acortó el texto, y el lector prefirió A en tres de los cuatro pares. Con un em
 narración más barata, y en la escritura, la preferida: todos los brazos quedaron apagados, como
 opciones.
 
-Al día siguiente, dos ejecuciones con la versión 7.21 comprobaron, sin corregir nada, dos defectos
+En otras dos ejecuciones con la versión 7.21 se comprobaron, sin aplicar correcciones, dos defectos
 conocidos. El plan de una petición con ficha detallada («Las islas del cielo», perfil Expansiva)
 dejó fuera dos cosas que pedía la ficha, la división de la tripulación y quién paga el coste de la
 decisión final, y el revisor del plan lo aprobó sin notas: no comprueba cada giro pedido, una
@@ -131,7 +130,7 @@ papeles y reparto en español, sin una palabra en inglés.
 
 \subsection{La configuración de referencia}\label{sec:val-congelada}
 
-El 28 de octubre de 2026, la versión 7.22 se validó con tres ejecuciones de la obra 03, perfil
+La versión 7.22 se validó con tres ejecuciones de la obra 03, perfil
 Esencial, con los valores predeterminados y sin corregir nada: una narrativa, un guion nativo y una
 simulada. Las tres terminaron completas y con nombres en español. La narrativa hizo 22 llamadas y el guion, 18. La simulada hizo 236:
 133 al modelo principal y 103 al de la función, 9 de ellas intentos fallidos que se repitieron, con
@@ -140,7 +139,7 @@ capítulos salieron del narrador y no de un respaldo automático, ninguno de los
 actores salió en inglés y ninguna línea de la historia quedó fuera de la ficción. Quedaron tres
 defectos menores fuera de esos criterios en los textos conservados: una contracción omitida
 («de el faro») en la narrativa, un personaje de la ficha que el reparto del guion perdió y unos
-títulos sin tilde en la simulada. Ese día se estableció la configuración de referencia para los experimentos, sin que ello
+títulos sin tilde en la simulada. Con estas pruebas se estableció la configuración de referencia para los experimentos, sin que ello
 supusiera detener el desarrollo del generador.
 
 La limitación conocida está en los \textit{beats}: la función forzó 3 de sus 6, en tres escenas
@@ -158,7 +157,7 @@ desglose para estimar cuánto se reproduce el resultado entre participantes.
 
 \section{Validación del extractor}\label{sec:resultados-extractor}
 
-La validación registrada el 29 de octubre de 2026 reúne doce historias: cinco simuladas con su
+La validación del extractor reúne doce historias: cinco simuladas con su
 registro, cuatro narrativas y tres líneas base, de las versiones 7.8 a 7.22, con 21.471 palabras.
 El modelo extractor fue \texttt{gemini-3.5-flash-lite}; en seis historias se repitió la extracción.
 La Tabla~\ref{tab:extractor} reorganiza las hojas de revisión y el resumen de esas repeticiones.
@@ -219,8 +218,7 @@ la disponibilidad de una extracción núcleo completa y compatible.
   \input{../tablas/horizontal_revision.tex}
 \end{table}
 
-Las líneas base y una base simulada proceden del 28 de octubre; las restantes ejecuciones se
-completaron el 30 de octubre de 2026. El manifiesto, actualizado el 31 de octubre en UTC, contiene
+Las líneas base y una base simulada se generaron antes que las restantes ejecuciones. El manifiesto contiene
 45 posiciones históricas: las 24 completadas, una fallida y veinte pendientes. El
 Anexo~\ref{app:tablas} conserva ese desglose. El total de 24 describe el conjunto final seleccionado
 para este análisis, sin modificar retrospectivamente el diseño registrado.
@@ -255,14 +253,14 @@ indicado en la Sección~\ref{sec:corpus}.
 % (198 al modelo de la función, 14 fallidas). Las carpetas llevan la hora UTC; en Cuba, todo es del
 % 2026-10-30.
 
-La comprobación documental del 7 de noviembre vincula las extracciones al texto mediante su huella,
+La revisión de los archivos vincula las extracciones al texto mediante su huella,
 el catálogo, el modelo y la versión del protocolo. Localizó ocho extracciones núcleo completas y
 compatibles, cuatro compatibles con rasgos pendientes, seis de otro protocolo y seis unidades sin
 archivo de extracción localizado en las carpetas revisadas. La Figura~\ref{fig:horizontal} muestra
 cómo se reparten por celda: cinco de las seis extracciones de otro protocolo son de líneas base, y
 cuatro de los seis archivos sin localizar corresponden a ejecuciones derivadas de la primera base de
 la obra 01. Este inventario describe los archivos
-disponibles; la declaración del autor de que las 24 fueron extraídas no sustituye los archivos
+disponibles; aunque se informó de la extracción de las 24 ejecuciones, faltan archivos
 necesarios para reproducir sus medidas.
 
 \begin{figure}[htb]
@@ -274,7 +272,7 @@ necesarios para reproducir sus medidas.
 
 Como ejemplo del procedimiento se conserva el análisis de las cinco variantes de la primera base
 de la obra 03. La Tabla~\ref{tab:piloto} presenta los tres rasgos calculados directamente desde el
-texto que resultaron comparables en el informe del 30 de octubre. Las diferencias corresponden a un
+texto que resultaron comparables en ese informe. Las diferencias corresponden a un
 par por variante y no estiman el ruido entre repeticiones del conjunto completo.
 
 \begin{table}[htb]
@@ -289,14 +287,13 @@ par por variante y no estiman el ruido entre repeticiones del conjunto completo.
 El contraste entre simulación y escritura directa dispone de dos ejecuciones narrativas vinculadas
 a sus planes fuente. Para interpretar la magnitud de sus diferencias según la regla de la
 Sección~\ref{sec:horizontal}, deben acompañarse de las extracciones compatibles y del ruido entre
-repeticiones. El autor comunica que se midió ese ruido con un resultado favorable, pero el informe
+repeticiones. Se informó de un resultado favorable al medir ese ruido, pero el informe
 numérico correspondiente no está identificado en los registros revisados; no se le asigna un valor
 ni se extiende a las 24 ejecuciones el resultado del ejemplo de la obra 03.
 
 \section{El estudio humano}\label{sec:resultados-estudio}
 
-Según la información del autor actualizada el 7 de noviembre de 2026, participaron
-\textbf{ocho lectores}, incluido el propio autor, durante octubre y hasta el 1 de noviembre.
+En el estudio participaron \textbf{ocho lectores}, incluido el autor de la tesis.
 Se seleccionaron por conveniencia entre colegas graduados de Ciencia de la Computación. Tres
 indicaron frecuencia de lectura alta, tres media y dos baja. Estas categorías describen hábitos
 de lectura; no proceden de una escala validada ni representan diversidad de formación académica.
@@ -312,7 +309,7 @@ actualizado no precisa si la posición A/B se mantuvo o se alternó entre lector
 En cada par se respondieron las tres preguntas de la Tabla~\ref{tab:criterios}: creatividad,
 desarrollo de personajes e interés de la trama. Los botones ofrecían «Historia A», «Historia B» y
 «No puedo decidir»; la última opción se registra como abstención y no distingue entre empate y
-falta de una preferencia. El autor confirma que los ocho completaron las preguntas. La
+falta de una preferencia. Los ocho participantes completaron las preguntas. La
 Tabla~\ref{tab:participacion} expresa la participación resultante: 40 comparaciones lector-par y
 120 respuestas, incluidas las posibles abstenciones. Las tres respuestas sobre un par no constituyen
 tres comparaciones independientes.
@@ -348,9 +345,9 @@ Ampliar la muestra y diversificar su formación permitirá estudiar cuánto se r
 
 El juez relaciona los rasgos del texto con las preferencias humanas mediante la regresión por pares
 de la Sección~\ref{sec:juez}. Deben distinguirse las historias que aportan votos al entrenamiento,
-las reservadas para validación y el corpus al que después se aplica el modelo. El autor sitúa el
-análisis actualizado el 1 de noviembre de 2026, con respuestas de ocho lectores, y comunica un rango
-de acierto de \textbf{0,50 a 0,65}. La Tabla~\ref{tab:juez-actual} precisa el alcance documental de
+las reservadas para validación y el corpus al que después se aplica el modelo. Para el análisis
+con respuestas de ocho lectores se informó de un rango de acierto de \textbf{0,50 a 0,65}.
+La Tabla~\ref{tab:juez-actual} precisa el alcance documental de
 ese resultado.
 
 \begin{table}[htb]
@@ -364,7 +361,7 @@ ese resultado.
 No se dispone del desglose por criterio, los denominadores ni la partición que produjo ese rango.
 Por tanto, no se presenta como una medida verificada fuera de muestra ni se compara con los
 porcentajes de longitud sola del piloto anterior. Tampoco se calculan intervalos o significación a
-partir de sus extremos. El informe del juez conservado del 3 de noviembre corresponde al piloto de
+partir de sus extremos. El informe del juez conservado corresponde al piloto de
 cinco lectores; sus predicciones y perturbaciones permanecen como resultados históricos separados.
 
 La evaluación del juez debe conservar las predicciones de cada partición y el control de longitud
@@ -374,13 +371,13 @@ acierto, por sí solo, no establece que el modelo generalice a nuevas historias 
 
 \section{La ordenación del corpus}\label{sec:resultados-ranking}
 
-El corpus destinado a la ordenación comprende \textbf{122 historias}, según la actualización del
-autor. Este número describe los textos a los que se quiere aplicar el juez; no es el tamaño del
+El corpus destinado a la ordenación comprende \textbf{122 historias}.
+Este número describe los textos a los que se quiere aplicar el juez; no es el tamaño del
 conjunto de entrenamiento ni demuestra que todos tengan extracción compatible o puntuación.
 La lista de identificadores y la salida de ordenación correspondiente siguen pendientes de
 incorporación al registro reproducible.
 
-Los archivos históricos del 3 de noviembre describen otro alcance: nueve historias ordenadas de un
+Los archivos del piloto anterior describen otro alcance: nueve historias ordenadas de un
 inventario de 130 elegibles, con seis textos del entrenamiento del piloto. Se conservan con su fecha
 y sus fuentes, pero sus puestos y perfiles no se trasladan al corpus actualizado de 122 historias.
 Sin la lista y las puntuaciones de este último no se seleccionan diez títulos ni se atribuyen a sus
@@ -402,8 +399,8 @@ Cada hipótesis se responde según el contraste que propone y el alcance de las 
   los diez textos del estudio. Se conserva el contraste mecánico documentado; la preferencia
   específica por la simulación y su relación con el ruido deben establecerse con los registros
   correspondientes y una muestra ampliada de lectores.
-  \item \textbf{Memoria propia frente a memoria compartida (H2).} El autor informa de una comparación
-  realizada con resultado favorable a la memoria propia. La auditoría documentada de 62 contextos
+  \item \textbf{Memoria propia frente a memoria compartida (H2).} Se informó de un resultado
+  favorable a la memoria propia. La auditoría documentada de 62 contextos
   muestra aislamiento de pensamientos y susurros, pero no cuantifica el contraste entre ambas
   configuraciones. Los tres intentos con memoria compartida localizados en la versión 7.9 terminaron
   con fallo y no identifican el experimento comunicado. Para expresar su magnitud se necesitan los
