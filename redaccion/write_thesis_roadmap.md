@@ -12,8 +12,9 @@ Roger Fuentes ([docs/Roger Fuentes Rodríguez.pdf](../docs/)). El estilo de escr
 ## Estado
 
 - **Siguiente:** completar los registros identificados en [tesis/fix.md](tesis/fix.md) antes de interpretar las preferencias y la validación actualizada del juez. Revisión documental R15 aplicada el 2026-11-07; borrador compilado para H5.
-- **Extensión actual (R16, 2026-11-08):** 80 páginas en el PDF; cuerpo 1–57 y anexos
-  65–72. Resumen de 266 palabras y abstract de 242, sin palabras clave.
+- **Extensión actual (R17, 2026-11-30):** 80 páginas en el PDF; cuerpo 1–57 y anexos
+  65–72. Resumen de 383 palabras y abstract de 356, sin palabras clave: superan las 200–300 de
+  R10, pero cada uno cabe en su página con las palabras clave.
   La última estimación histórica de cuartillas sin figuras, tablas, anexos ni bibliografía fue
   ≈ 47,5 en R13; esa medida no se recalculó en R15 y no describe la extensión actual.
 - **Compilar:** `asg-latex` desde la raíz (asg-core 0.9.0, 2026-11-09) hace todo lo que sigue y
@@ -170,6 +171,15 @@ Roger Fuentes ([docs/Roger Fuentes Rodríguez.pdf](../docs/)). El estilo de escr
     `Evaluations/estudio-tesis/study.sqlite3` no existe y el chat de Telegram no guarda la
     elección; no se reconstruyen. PDF de 80 págs., 0 referencias indefinidas, 0 cajas
     desbordadas; las dos figuras se revisaron visualmente.
+
+  - R17 · Resumen y redacción (2026-11-30): tras la lectura de un compañero, resumen y *abstract*
+    reescritos para un lector ajeno al proyecto. El juez se presenta como estadístico, con su
+    validación (historias no vistas, frente al azar y a la longitud sola) separada del rango
+    0,50–0,65; un modelo interpreta a cada personaje, que solo recuerda lo que presenció, guiado
+    por un director; las tres hipótesis se enuncian donde se responden, y las sesiones de los
+    mecanismos opcionales tienen al autor como único lector. Capítulos 2, 4 y 5, conclusiones,
+    recomendaciones y Anexo C sin «según el autor» ni fechas de sesión. PDF de 80 págs., 0
+    referencias indefinidas, 0 cajas desbordadas; las páginas del resumen se revisaron visualmente.
 
 ## Pendientes de la revisión R15 (2026-11-07)
 

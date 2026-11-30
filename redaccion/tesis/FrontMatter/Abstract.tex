@@ -1,26 +1,33 @@
-% Revisión 2026-11-07. Fuentes y alcance: Experiments.tex y fix.md.
+% Revisión 2026-11-30 (claridad, tras la lectura de un compañero). Fuentes y alcance:
+% Experiments.tex y fix.md. Cada hipótesis se enuncia donde se responde, en el orden H1-H3.
 \begin{resumen}
-Los modelos de lenguaje escriben prosa fluida, pero al generar historias pueden perder compromisos
-de la trama o reducir los personajes a ejecutores de un plan. Esta tesis desarrolla un generador
-híbrido de historias en español e inglés y una metodología para evaluarlo sin pedir a un modelo
-que juzgue su calidad.
+Los modelos de lenguaje escriben prosa fluida, pero al generar historias pueden dejar sin cumplir lo
+que la trama prometió o reducir a los personajes a ejecutores de un plan. Esta tesis aporta un
+generador híbrido de historias en español e inglés, que combina la planificación de la trama con la
+simulación de personajes, y una metodología para evaluarlo sin pedir a ningún modelo que juzgue su
+calidad.
 
-Un plan validado por código establece los eventos y las promesas narrativas; actores con memoria
-de lo que presenciaron representan las escenas, y un narrador convierte el registro en prosa.
-La evaluación combina 24 rasgos, 18 extraídos con citas verificadas y 6 calculados por código, con
-comparaciones humanas por pares en creatividad, personajes y trama. Un juez aprende de esas
-preferencias; la metodología prevé validarlo fuera de muestra frente a la longitud sola.
+Un plan que el programa valida fija qué ocurre y qué promesas debe cumplir la historia. Un modelo de
+lenguaje interpreta a cada personaje, que no ve el plan y solo recuerda lo que ha presenciado;
+guiados por un director, los personajes representan las escenas como en una función de teatro, y un
+narrador convierte en prosa el registro de esa función, sin inventar hechos.
 
-Se estableció una configuración de referencia mientras continuaba el desarrollo. La validación
-registrada del extractor comprende 12 historias y el conjunto horizontal, 24 ejecuciones. Según
-la actualización del autor, participaron 8 lectores, incluido él mismo: cada uno comparó los mismos
-5 pares de 10 textos distintos y respondió tres preguntas por par, para un total de 120 respuestas.
-El rango de acierto comunicado del juez es de 0,50 a 0,65; su desglose y modalidad de validación
-requieren documentación. Las sesiones conservadas de mecanismos opcionales muestran mejoras
-mecánicas sin victoria del texto modificado, una observación compatible con la tercera hipótesis.
-La comparación de memorias se comunica como favorable a la memoria propia y requiere recuperar su
-registro emparejado. Ampliar la muestra y completar la trazabilidad permitirá precisar el alcance
-de las hipótesis. Las aportaciones son el generador y la metodología de evaluación.
+En la evaluación, un modelo cuenta 18 rasgos de cada historia, como los giros, y respalda cada
+recuento con una cita que el programa verifica; otros 6 rasgos los calcula el programa. La calidad
+la deciden lectores que comparan pares de historias a ciegas en creatividad, personajes y trama. Con
+sus elecciones se entrena un juez estadístico que predice la preferencia a partir de los rasgos y
+que, con historias que no vio, debe superar al azar y a un juez que solo mide la longitud.
+
+Los experimentos comprenden 24 ejecuciones que comparan configuraciones, la validación del
+extractor con 12 historias y un estudio en el que 8 lectores, entre ellos el autor, compararon los
+mismos 5 pares de historias y sumaron 120 respuestas. El juez acertó la preferida en una proporción
+de 0,50 a 0,65, donde 0,50 es el azar, pero, como no están disponibles las respuestas individuales
+ni la partición usada, no puede afirmarse que generalice. La primera hipótesis, que los lectores prefieren la historia simulada a la escrita
+directamente desde el mismo plan, sigue sin contrastarse. La segunda, que esa memoria limitada evita
+que los personajes mencionen lo que no podían saber, tiene un resultado favorable aún sin
+cuantificar. La tercera, que corregir defectos medidos de la prosa con mecanismos adicionales no
+basta para que el lector prefiera la historia, concuerda con dos sesiones a ciegas en las que el
+único lector fue el autor: el texto corregido empató en la narración y perdió en la escritura.
 
 \medskip\noindent\textbf{Palabras clave:} generación de historias, modelos de lenguaje, planificación
 narrativa, simulación de personajes, evaluación por pares.
@@ -28,26 +35,33 @@ narrativa, simulación de personajes, evaluación por pares.
 
 \begin{abstract}
 \begin{otherlanguage}{english}
-Language models write fluent prose, but when generating stories they may lose plot commitments or
-reduce characters to executors of a plan. This thesis develops a hybrid story generator for Spanish
-and English and a methodology for evaluating it without asking a model to judge quality.
+Language models write fluent prose, but when they generate stories they may break the promises their
+plots make or reduce characters to executors of a plan. This thesis contributes a hybrid story
+generator for Spanish and English, which combines plot planning with character simulation, and a
+methodology for evaluating it without asking any model to judge quality.
 
-A plan validated by code establishes events and narrative promises; actors with memories of what
-they witnessed perform the scenes, and a narrator converts the log into prose. Evaluation combines
-24 features, 18 extracted with verified quotations and 6 computed by code, with human pairwise
-comparisons of creativity, characters, and plot. A judge learns from those preferences; the
-methodology calls for out-of-sample validation against length alone.
+A plan, validated by the program, decides what happens and which promises the story must keep. Each
+character is played by a language model that never sees the plan and remembers only what the
+character has witnessed; guided by a director, the characters act out the scenes as in a stage
+performance, and a narrator turns the record of that performance into prose without inventing
+events.
 
-A reference configuration was established while development continued. The recorded extractor
-validation covers 12 stories, and the analysis across configurations comprises 24 runs. According
-to the author's updated account, 8 readers, including the author, each compared the same 5 pairs
-of 10 distinct texts and answered three questions per pair, yielding 120 responses. The reported
-judge accuracy range is 0.50--0.65; its breakdown and validation procedure require documentation.
-Recorded sessions on optional mechanisms show mechanical improvements without a preference win
-for the modified text, an observation consistent with the third hypothesis. The memory comparison
-is reported as favoring individual memory and requires recovery of its paired records. A larger
-reader sample and complete traceability will help establish the scope of the hypotheses. The
-contributions are the generator and the evaluation methodology.
+In the evaluation, a model counts 18 features of each story, such as twists, and backs each count
+with a quotation that the program verifies; the program computes another 6 features itself. Quality
+is decided by readers who compare stories in blind pairs on creativity, characters, and plot. Their
+choices train a statistical judge that predicts preference from the features and, on stories it has
+not seen, must beat both chance and a judge that looks only at length.
+
+The experiments comprise 24 runs comparing configurations, an extractor validation on 12 stories,
+and a study in which 8 readers, including the author, compared the same 5 pairs of stories, giving
+120 responses. The judge predicted the preferred story with an accuracy of 0.50 to 0.65, where 0.50
+is chance, but since the individual responses and the partition used are not available, this does
+not show that it generalizes. The first hypothesis, that readers prefer the simulated story to one written directly
+from the same plan, remains untested. The second, that this limited memory keeps characters from
+mentioning what they could not know, has a favorable result that is not yet quantified. The third,
+that fixing measured prose defects with extra mechanisms is not enough for readers to prefer the
+story, agrees with two blind sessions in which the author was the only reader: the corrected text
+tied in narration and lost in writing.
 
 \medskip\noindent\textbf{Keywords:} story generation, language models, narrative planning, character
 simulation, pairwise evaluation.
