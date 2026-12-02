@@ -1,33 +1,38 @@
-% Revisión 2026-11-30 (claridad, tras la lectura de un compañero). Fuentes y alcance:
+% Revisión 2026-12-02 (resumen reescrito desde cero con más peso en el generador híbrido; estructura
+% de Hyland: introducción, propósito, método, producto y conclusión). Fuentes: Generator.tex,
 % Experiments.tex y fix.md. Cada hipótesis se enuncia donde se responde, en el orden H1-H3.
+% El abstract en inglés traduce este resumen.
 \begin{resumen}
-Los modelos de lenguaje escriben prosa fluida, pero al generar historias pueden dejar sin cumplir lo
-que la trama prometió o reducir a los personajes a ejecutores de un plan. Esta tesis aporta un
-generador híbrido de historias en español e inglés, que combina la planificación de la trama con la
-simulación de personajes, y una metodología para evaluarlo sin pedir a ningún modelo que juzgue su
-calidad.
+Los modelos de lenguaje escriben prosa fluida, pero en sus historias pueden incumplir lo que la
+trama prometió o reducir los personajes a ejecutores de un plan. Se propone un generador híbrido, en
+español e inglés, que reparte las decisiones entre autor y personajes, y un modo de evaluarlo sin
+que un modelo juzgue su calidad.
 
-Un plan que el programa valida fija qué ocurre y qué promesas debe cumplir la historia. Un modelo de
-lenguaje interpreta a cada personaje, que no ve el plan y solo recuerda lo que ha presenciado;
-guiados por un director, los personajes representan las escenas como en una función de teatro, y un
-narrador convierte en prosa el registro de esa función, sin inventar hechos.
+El generador separa qué pasa, cómo pasa y cómo se cuenta. Qué pasa lo decide el autor, de arriba
+abajo: un modelo propone un plan de eventos y promesas que el programa solo acepta si los eventos no
+forman ciclos y cada promesa se abre, avanza y se paga en ese orden. Cómo pasa surge de abajo
+arriba, en una función de teatro: cada personaje lo interpreta un modelo que no ve el plan, y en su
+memoria el programa solo escribe lo que presenció. Un director les sugiere qué buscar, sin dictarles
+réplicas, hasta alcanzar los eventos del plan, y un narrador cuenta el registro de la función sin
+añadir hechos. Esa historia se compara con la escrita directamente desde el plan.
 
-En la evaluación, un modelo cuenta 18 rasgos de cada historia, como los giros, y respalda cada
-recuento con una cita que el programa verifica; otros 6 rasgos los calcula el programa. La calidad
-la deciden lectores que comparan pares de historias a ciegas en creatividad, personajes y trama. Con
-sus elecciones se entrena un juez estadístico que predice la preferencia a partir de los rasgos y
-que, con historias que no vio, debe superar al azar y a un juez que solo mide la longitud.
+Al evaluar, un modelo cuenta 18 rasgos por historia, con citas que el programa verifica, y el
+programa calcula 6 más. Las elecciones de lectores que comparan a ciegas pares de historias entrenan
+un juez estadístico que predice la preferencia desde los rasgos y, con historias nuevas, debe batir
+al azar y a un juez que solo mide la longitud.
 
-Los experimentos comprenden 24 ejecuciones que comparan configuraciones, la validación del
-extractor con 12 historias y un estudio en el que 8 lectores, entre ellos el autor, compararon los
-mismos 5 pares de historias y sumaron 120 respuestas. El juez acertó la preferida en una proporción
-de 0,50 a 0,65, donde 0,50 es el azar, pero, como no están disponibles las respuestas individuales
-ni la partición usada, no puede afirmarse que generalice. La primera hipótesis, que los lectores prefieren la historia simulada a la escrita
-directamente desde el mismo plan, sigue sin contrastarse. La segunda, que esa memoria limitada evita
-que los personajes mencionen lo que no podían saber, tiene un resultado favorable aún sin
-cuantificar. La tercera, que corregir defectos medidos de la prosa con mecanismos adicionales no
-basta para que el lector prefiera la historia, concuerda con dos sesiones a ciegas en las que el
-único lector fue el autor: el texto corregido empató en la narración y perdió en la escritura.
+Hubo 24 ejecuciones, una validación del recuento con 12 historias y un estudio en que 8 lectores,
+entre ellos el autor, compararon 5 pares (120 respuestas). El juez acertó la preferida en un 0,50 a
+0,65 de los casos (0,50 es el azar), pero sin las respuestas individuales ni la partición usada no
+cabe afirmar que generalice. La primera hipótesis, que los lectores prefieren la historia simulada a
+la escrita desde el mismo plan, sigue sin contrastarse. La segunda, que la memoria propia evita que
+los personajes mencionen lo que no podían saber, tiene un resultado favorable aún sin cuantificar.
+La tercera, que corregir con más mecanismos los defectos medidos de la prosa no basta para que el
+lector la prefiera, concuerda con dos sesiones a ciegas con el autor de único lector: el texto
+corregido empató en la narración y perdió en la escritura.
+
+Así, el programa, no el modelo, garantiza el orden de la trama y la memoria de cada personaje;
+validar el juez exige más lectores.
 
 \medskip\noindent\textbf{Palabras clave:} generación de historias, modelos de lenguaje, planificación
 narrativa, simulación de personajes, evaluación por pares.
@@ -35,33 +40,36 @@ narrativa, simulación de personajes, evaluación por pares.
 
 \begin{abstract}
 \begin{otherlanguage}{english}
-Language models write fluent prose, but when they generate stories they may break the promises their
-plots make or reduce characters to executors of a plan. This thesis contributes a hybrid story
-generator for Spanish and English, which combines plot planning with character simulation, and a
-methodology for evaluating it without asking any model to judge quality.
+Language models write fluent prose, but their stories may break what the plot promised or reduce
+characters to executors of a plan. This thesis proposes a hybrid generator, for Spanish and English,
+that splits the decisions between author and characters, and a way to evaluate it without any model
+judging its quality.
 
-A plan, validated by the program, decides what happens and which promises the story must keep. Each
-character is played by a language model that never sees the plan and remembers only what the
-character has witnessed; guided by a director, the characters act out the scenes as in a stage
-performance, and a narrator turns the record of that performance into prose without inventing
-events.
+The generator separates what happens, how it happens and how it is told. The author decides what
+happens, top-down: a model proposes a plan of events and promises the program accepts only if events
+form no cycles and each promise is opened, advanced and paid off in that order. How it happens
+emerges bottom-up, as on a stage: each character is played by a model that never sees the plan, and
+the program stores in its memory only what it witnessed. A director suggests goals, never lines,
+until the plan's events occur, and a narrator tells the stage record without adding events. That
+story is compared with one written directly from the plan.
 
-In the evaluation, a model counts 18 features of each story, such as twists, and backs each count
-with a quotation that the program verifies; the program computes another 6 features itself. Quality
-is decided by readers who compare stories in blind pairs on creativity, characters, and plot. Their
-choices train a statistical judge that predicts preference from the features and, on stories it has
-not seen, must beat both chance and a judge that looks only at length.
+To evaluate, a model counts 18 features per story, with quotes the program verifies, and the program
+computes 6 more. The choices of readers who compare pairs of stories blind train a statistical judge
+that predicts preference from the features and, on new stories, must beat chance and a judge that
+looks only at length.
 
-The experiments comprise 24 runs comparing configurations, an extractor validation on 12 stories,
-and a study in which 8 readers, including the author, compared the same 5 pairs of stories, giving
-120 responses. The judge predicted the preferred story with an accuracy of 0.50 to 0.65, where 0.50
-is chance, but since the individual responses and the partition used are not available, this does
-not show that it generalizes. The first hypothesis, that readers prefer the simulated story to one written directly
-from the same plan, remains untested. The second, that this limited memory keeps characters from
-mentioning what they could not know, has a favorable result that is not yet quantified. The third,
-that fixing measured prose defects with extra mechanisms is not enough for readers to prefer the
-story, agrees with two blind sessions in which the author was the only reader: the corrected text
-tied in narration and lost in writing.
+There were 24 runs, a validation of the counts on 12 stories, and a study in which 8 readers,
+including the author, compared 5 pairs (120 responses). The judge picked the preferred story in 0.50
+to 0.65 of cases (0.50 is chance), but without the individual responses or the partition used, it
+cannot be claimed to generalize. The first hypothesis, that readers prefer the simulated story to
+one written from the same plan, remains untested. The second, that each character's own memory keeps
+them from mentioning what they could not know, has a favorable result not yet quantified. The third,
+that fixing measured prose defects with more mechanisms is not enough for readers to prefer the
+story, agrees with two blind sessions with the author as sole reader: the corrected text tied in
+narration and lost in writing.
+
+Thus the program, not the model, guarantees the order of the plot and each character's memory;
+validating the judge requires more readers.
 
 \medskip\noindent\textbf{Keywords:} story generation, language models, narrative planning, character
 simulation, pairwise evaluation.
