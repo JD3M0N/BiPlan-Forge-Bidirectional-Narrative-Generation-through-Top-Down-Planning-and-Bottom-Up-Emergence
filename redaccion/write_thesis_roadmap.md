@@ -216,7 +216,9 @@ Para Josue antes de mandar el borrador al tutor (H5). Ninguno impide compilar.
   «Sucesos azarosos o externos» del texto. Arreglarlo es tocar `rasgos.csv` (contrato) o
   `asg-results`, no la tesis.
 - **Forma.** La pregunta abierta de Arial 12 e interlineado 1,5 frente a la plantilla; título
-  provisional; agradecimientos, dedicatoria y opinión del tutor siguen comentados en `Thesis.tex`.
+  provisional. Epígrafe (Turing) y opinión del tutor ya están en `FrontMatter/`, maquetados como
+  en Roger; la página de agradecimientos va en blanco y su texto espera en
+  `notas_agradecimientos.tex`.
 - **Anexos.** No hay ejemplos de historias; si el tutor los pide, una línea base y una simulada de
   la obra 03 serían las candidatas (están en el piloto y en el ranking).
 - **Compilar** en una copia en `%TEMP%` (ver «Estado»).
@@ -233,8 +235,8 @@ Para Josue antes de mandar el borrador al tutor (H5). Ninguno impide compilar.
   Las marcadas «revisar cifras en el PDF» no aportan cifras sin comprobarlas.
 - Presupuesto: ≤ 50 cuartillas en total y la introducción ≤ 10. Si una parte se pasa más de un
   20 % de su presupuesto, se avisa antes del commit.
-- **Todavía no:** agradecimientos, dedicatoria y opinión del tutor (comentados en
-  `tesis/Thesis.tex`).
+- Epígrafe, agradecimientos y opinión del tutor (`tesis/FrontMatter/`) son textos del autor y del
+  tutor: no se reescriben, solo se corrige la ortografía.
 
 ## Índice y presupuesto
 
